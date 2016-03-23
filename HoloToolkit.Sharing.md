@@ -18,30 +18,35 @@ Currently supported Platforms: Win32, Windows Universal, Mac OSX
 Currently supported Languages: C++, C#, Java
 
 ### Lobby & Session system
-Discover available sessions or create your own  
-Permanent or ‘until empty’ session lifetime  
-See user status: current session, mute state  
-Easy to discover and hop between sessions  
+* Discover available sessions or create your own
+* Permanent or â€˜until emptyâ€™ session lifetime
+* See user status: current session, mute state
+* Easy to discover and hop between sessions
+
+### Anchor Sharing
+* Users in a session can be in the same or different physical rooms
+* Users can share the location of Holographic 'anchors' they place in their room with other users in the same room
+* Users joining late can download all anchors in the session
+* Allows multiple users to see shared holograms
 
 ### Synchronization System
-
-Synchronize data across all participants in session  
-Everyone in session guaranteed to see the same thing  
-Automatic conflict resolution for simultanious conflicting remote changes  
-Real-time: See remote changes as they happen  
-Shared data sets automatically merged when new users join a session  
-Responsive – no delay in your own changes  
-‘Ownership’: your data leaves session when you do  
+Synchronize data across all participants in session
+* Everyone in session guaranteed to see the same thing
+* Automatic conflict resolution for simultanious conflicting remote changes
+* Real-time: See remote changes as they happen
+* Shared data sets automatically merged when new users join a session
+* Responsive: no delay in your own changes
+* Ownership: your data leaves session when you do
 
 ### Group Voice Chat
-Support for VOIP is built-in  
-Server-based mixing lowers processing and bandwidth requirements for clients  
+Support for VOIP is built-in
+* Server-based mixing lowers processing and bandwidth requirements for clients
 
 ### Visual Pairing
-Connect devices just by looking at them  
-One device displays a QR code with connection info and security code  
-Other device sees QR code, connects, and validates with security code  
-Can also detect location in 3D space using built-in fiducial marker support  
+Connect devices just by looking at them
+* One device displays a QR code with connection info and security code
+* Other device sees QR code, connects, and validates with security code
+* Can also detect location in 3D space using built-in fiducial marker support
 
 ### Profiler
-Profiling and debugging an experience that spans multiple devices is challenging. So XTools provides an app that can connect to multiple XTools-enabled devices at once and aggregates their timings and debug output in a single place
+Profiling and debugging an experience that spans multiple devices is challenging.  So HoloToolkit.Sharing provides an app that can connect to multiple devices at once and aggregates their timings and debug output in a single place
