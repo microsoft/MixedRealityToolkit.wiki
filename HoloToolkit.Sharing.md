@@ -19,7 +19,7 @@ Currently supported Languages: C++, C#, Java
 
 ### Lobby & Session system
 * Discover available sessions or create your own
-* Permanent or â€˜until emptyâ€™ session lifetime
+* Permanent or "until empty" session lifetime
 * See user status: current session, mute state
 * Easy to discover and hop between sessions
 
