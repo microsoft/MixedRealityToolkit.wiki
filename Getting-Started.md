@@ -10,10 +10,10 @@ The Sharing session server is a 64-bit Win32 application that can be run at a co
 After running BuildAll.bat, the Sharing Service can be found at HoloToolkit\Sharing\SDK\Server\SharingService.exe.  
 
 To run the server from the command prompt, run:
-SharingService.exe -local
+> SharingService.exe -local
 
 To install as a service on the local machine open an administrator command prompt and run:
-SharingService.exe -install
+> SharingService.exe -install
 
 To uninstall as a service on the local machine open an administrator command prompt and run:
-SharingService.exe -remove
+> SharingService.exe -remove
