@@ -34,7 +34,7 @@ To you the library, your application first has to load the SharingClient native 
     }`  
 * In UWP apps, the dll must be included in appx, so be sure in include the DLL in your Visual Studio solution
 
-### Running the Code
+### Running the Client
 The starting point for running the sharing client is to create a SharingManager for your application.  
 
     // Create a client configuration object.  This will optionally let you specify settings for how 
