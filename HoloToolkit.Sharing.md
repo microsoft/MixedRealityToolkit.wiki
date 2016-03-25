@@ -2,9 +2,9 @@
 
 HoloToolkit.Sharing is a library that allows applications to span multiple devices. 
 
-Originally developed for OnSight, a collaboration between SOTA (a Microsoft studio) and NASA to enhance their existing Mars rover planning tool with HoloLens, HoloToolkit.Sharing enables users to use multiple devices for a task by allowing the apps running on each device communicate and stay in sync seamlessly in real time. 
+Originally developed for OnSight, a collaboration between SOTA (a Microsoft studio) and NASA to enhance their existing Mars rover planning tool with HoloLens, HoloToolkit.Sharing enables users to use multiple devices for a task by allowing the apps running on each device communicate and stay in sync seamlessly in real time. Users can collaborate with other users who may also be using multiple devices, and may be in the same room or working remotely. 
 
-Users can also collaborate with other users who may also be using multiple devices, and may be in the same room or working remotely. 
+The Sharing library is used internally by the Microsoft HoloLens team for its own demos and prototypes.  We are continuously updating it based on the needs of our projects, but we do not claim that it is complete or bug-free.  We wanted to open it up to the community in this unpolished form because we found it useful, and hope you do too.  
 
 HoloToolkit.Sharing consists of  
 * A client library that can plug in to any application.  The client library allows apps to connect directly to other HoloToolkit-enabled apps or to the Sharing Service
