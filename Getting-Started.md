@@ -5,7 +5,9 @@ On Windows, just run HoloToolkit\Sharing\BuildAll.bat.  This will run all the ot
 * **CopyToSDK.bat** Copies the built binaries, wrapper APIs, headers, and tools ready to be used in your projects to HoloToolkit\Sharing\SDK
 
 # Running the Server
-After running BuildAll.bat, the Sharing Service can be found at HoloToolkit\Sharing\SDK\Server\SharingService.exe.  It is a 64-bit application that can be run at the command prompt or as a Windows service.  
+The Sharing session server is a 64-bit Win32 application that can be run at a command prompt or as a Windows service.  App using the HoloToolkit.Sharing client can connect to this service to discover each other, join into sharing sessions together, and facilitates VoIP communications and Holographic anchor sharing.  
+
+After running BuildAll.bat, the Sharing Service can be found at HoloToolkit\Sharing\SDK\Server\SharingService.exe.  
 
 To run the server from the command prompt, run:
 SharingService.exe -local
