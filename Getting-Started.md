@@ -1,3 +1,11 @@
+# Setup the Build Environment
+To build the HoloToolkit.Sharing library, you will need to install:
+* Microsoft Visual Studio 2015.  The Community edition has all the support you'll need.  Be sure to include C++ and Windows Universal support
+* Oracle's Java JDK.  The library uses the Java Native Interface provided by the JDK to allow C++ code to interact with Java code.  
+** After installing the JDK, you need to add some system environment variables to tell the build where to find certain resources:
+*** JAVA_INCLUDE should point to the folder that contains jni.h.  eg: C:\Program Files\Java\jdk1.8.0_77\include
+*** JAVA_BIN should point to the folder that contains the javac executable.  eg: C:\Program Files\Java\jdk1.8.0_77\bin
+
 # Building the Sharing library
 On Windows, just run HoloToolkit\Sharing\BuildAll.bat.  This will run all the other scripts necessary to build the library from scratch:  
 * **BuildDependencies.bat** Builds all of the open source 3rd party libraries that the Sharing library uses.  These are located in HoloToolkit\Sharing\Src\External
