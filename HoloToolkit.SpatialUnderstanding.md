@@ -41,7 +41,8 @@ After the room has been scanned and finalized, labels are internally generated f
 Internally, the raycast is computed against the computed 8cm cubed voxel representation of the playspace. Each voxel contains a set of surface elements with processed topology data (aka surfels). The surfels contained within the intersected voxel cell are compared and the best match used to look up the topology information. This topology data contains the labeling returned in the form of the “SurfaceTypes” enum, as well as the surface area of the intersected surface.
 
 In the Unity sample, the cursor casts a ray each frame. First, against Unity’s colliders. Second, against the understanding module’s world representation. And finally, again UI elements. In this application, UI gets priority, next the understanding result, and lastly, Unity’s colliders. The SurfaceType is reported as text next to the cursor.
- 
+
+![](https://az835927.vo.msecnd.net/sites/mixed-reality/Resources/images/raycast-result.jpg)
 Figure 1: Raycast result reporting intersection with the floor
 
 ####Topology Queries
@@ -113,7 +114,8 @@ In contrast, the couch shape has two shape components and four shape constraints
 	};
 
 Wrapper functions are provided in the Unity module for easy creation of custom shape definitions. The full list of component and shape constraints can be found in “SpatialUnderstandingDll.cs” within the “ShapeComponentConstraint” and the “ShapeConstraint” structures. 
- 
+
+![](https://az835927.vo.msecnd.net/sites/mixed-reality/Resources/images/chair-shape-query.png)
 Figure 2: The blue rectangle highlights the results of the chair shape query
 
 ####Object Placement Solver
@@ -179,8 +181,9 @@ The below object placement query is looking for a place to put a half meter cube
 		UnderstandingDLL.GetStaticObjectPlacementResultPtr());
 
 If successful, a “ObjectPlacementResult” structure containing the placement position, dimensions and orientation is returned. In addition, the placement is added to the dll’s internal list of placed objects. Subsequent placement queries will take this object into account. The “LevelSolver.cs” file in the Unity sample contains more example queries.
- 
-Figure 3: The blue boxes how the result from three place on floor queries with away from camera position rules
+
+![](https://az835927.vo.msecnd.net/sites/mixed-reality/Resources/images/away-from-camera-position.png)
+Figure 3: The blue boxes show the result from three place on floor queries with away from camera position rules
 When solving for placement location of multiple objects required for a level or application scenario, first solve indispensable and large objects in order to maximizing the probability that a space can be found. Placement order is important. If object placements cannot be found, try less constrained configurations. Having a set of fallback configurations is critical to supporting functionality across many room configurations.
 
 ####Room Scanning Process
@@ -201,6 +204,7 @@ The scanning flow, driven by the “SpatialUnderstanding” behavior calls InitS
 
 ####Understanding Mesh
 The understanding dll internally stores the playspace as a grid of 8cm sized voxel cubes. During the initial part of scanning, a primary component analysis is completed to determine the axes of the room. Internally, it stores its voxel space aligned to these axes. A mesh is generated approximately every second by extracting the isosurface from the voxel volume. 
- 
-Figure 4: Spatial mapping mesh in white and understanding playspace mesh in green
+
+![](https://az835927.vo.msecnd.net/sites/mixed-reality/Resources/images/spatial-mapping.png)
+<BR>Figure 4: Spatial mapping mesh in white and understanding playspace mesh in green
 References
