@@ -6,12 +6,12 @@ The HoloToolkit.SpatialUnderstanding library encapsulates this technology, allow
  
 All of the source code is included, allowing you to customize it to your needs and share your improvements with the community. The code for the C++ solver has been wrapped into a UWP dll and exposed to Unity with a drop in prefab contained within the HoloToolkit.
 
-###Understanding Modules
+### Understanding Modules
 There are three primary interfaces exposed by the module: topology for simple surface and spatial queries, shape for object detection, and the object placement solver for constraint based placement of object sets. Each of these is described below.
 
 In addition to the three primary module interfaces, a ray casting interface can be used to retrieve tagged surface types and a custom watertight playspace mesh can be copied out.
 
-####Ray Casting
+#### Ray Casting
 After the room has been scanned and finalized, labels are internally generated for surfaces like the floor, ceiling, and walls. The “PlayspaceRaycast” function takes a ray and returns if the ray collides with a known surface and if so, information about that surface in the form of a “RaycastResult”.
 
 	struct RaycastResult
@@ -45,7 +45,7 @@ In the Unity sample, the cursor casts a ray each frame. First, against Unity’s
 ![](https://az835927.vo.msecnd.net/sites/mixed-reality/Resources/images/raycast-result.jpg)
 Figure 1: Raycast result reporting intersection with the floor
 
-####Topology Queries
+#### Topology Queries
 Within the DLL, the topology manager handles labeling of the environment. As mentioned above, much of the data is stored within surfels, contained within a voxel volume. In addition, the “PlaySpaceInfos” structure is used to store information about the playspace, including the world alignment (more details on this below), floor, and ceiling height. 
 Heuristics are used for determining floor, ceiling, and walls. For example, the largest and lowest horizontal surface with greater than 1 m2 surface area is considered the floor. Note that the camera path during the scanning process is also used in this process.
 
@@ -81,7 +81,7 @@ The “TopologyResult” contains the center position of the returned volume, th
 
 Note that in the Unity sample, each of these queries is linked up to a button in the virtual UI panel. The sample hard codes the parameters for each of these queries to reasonable values. See SpaceVisualizer.cs in the sample code for more examples.
 
-####Shape Queries
+#### Shape Queries
 Inside of the dll, the shape analyzer (“ShapeAnalyzer_W”) uses the topology analyzer to match against custom shapes defined by the user. The Unity sample defines a set of shapes and exposes the results out through the in-app query menu, within the shape tab. The intention is that the user can define their own object shape queries and make use of those, as needed by their application. 
 
 Note that the shape analysis works on horizontal surfaces only. A couch, for example, is defined by the flat seat surface and the flat top of the couch back. The shape query looks for two surfaces of a specific size, height, and aspect range, with the two surfaces aligned and connected. Using the APIs terminology, the couch seat and back top are shape components and the alignment requirements are shape component constraints.
@@ -118,7 +118,7 @@ Wrapper functions are provided in the Unity module for easy creation of custom s
 ![](https://az835927.vo.msecnd.net/sites/mixed-reality/Resources/images/chair-shape-query.png)
 Figure 2: The blue rectangle highlights the results of the chair shape query
 
-####Object Placement Solver
+#### Object Placement Solver
 The object placement solver can be used to identify ideal locations in the physical room to place your objects. The solver will find the best fit location given the object rules and constraints. In addition, object queries persist until the object is removed with “Solver_RemoveObject” or “Solver_RemoveAllObjects” calls, allowing constrained multi-object placement.
 
 Objects placement queries consist of three parts: placement type with parameters, a list of rules, and a list of constraints. To run a query, use the following API.
@@ -186,7 +186,7 @@ If successful, a “ObjectPlacementResult” structure containing the placement 
 Figure 3: The blue boxes show the result from three place on floor queries with away from camera position rules
 When solving for placement location of multiple objects required for a level or application scenario, first solve indispensable and large objects in order to maximizing the probability that a space can be found. Placement order is important. If object placements cannot be found, try less constrained configurations. Having a set of fallback configurations is critical to supporting functionality across many room configurations.
 
-####Room Scanning Process
+#### Room Scanning Process
 While the spatial mapping solution provided by the HoloLens is designed to be generic enough to meet the needs of the entire gamut of problem spaces, the spatial understanding module was built to support the needs of two specific games. Its solution is structured around a specific process and set of assumptions, summarized below.
 
 - Fixed size playspace – The user specifies the maximum playspace size in the init call.
@@ -202,7 +202,7 @@ The included SpatialUnderstanding.cs file manages the scanning phase process. It
 
 The scanning flow, driven by the “SpatialUnderstanding” behavior calls InitScan, then UpdateScan each frame. When the statistics query reports reasonable coverage, the user is allowed to airtap to call RequestFinish to indicate the end of the scanning phase. UpdateScan continues to be called until it’s return value indicates that the dll has completed processing. 
 
-####Understanding Mesh
+#### Understanding Mesh
 The understanding dll internally stores the playspace as a grid of 8cm sized voxel cubes. During the initial part of scanning, a primary component analysis is completed to determine the axes of the room. Internally, it stores its voxel space aligned to these axes. A mesh is generated approximately every second by extracting the isosurface from the voxel volume. 
 
 ![](https://az835927.vo.msecnd.net/sites/mixed-reality/Resources/images/spatial-mapping.png)
