@@ -191,7 +191,7 @@ While the spatial mapping solution provided by the HoloLens is designed to be ge
 
 - Fixed size playspace – The user specifies the maximum playspace size in the init call.
 - One-time scan process – The process requires a discrete scanning phase where the user walks around, defining the playspace. Query functions will not function until after the scan has been finalized.
-- User driven playspace “painting” – During the scanning phase, the user moves and looks around the plays pace, effectively painting the areas which should be included. The generated mesh is important to provide user feedback during this phase.
+- User driven playspace “painting” – During the scanning phase, the user moves and looks around the playspace, effectively painting the areas which should be included. The generated mesh is important to provide user feedback during this phase.
 - Indoors home or office setup – The query functions are designed around flat surfaces and walls at right angles. This is a soft limitation. However, during the scanning phase, a primary axis analysis is completed to optimize the mesh tessellation along major and minor axis. 
 The included SpatialUnderstanding.cs file manages the scanning phase process. It calls the following functions.
 - SpatialUnderstanding_Init – Called once at the start.
